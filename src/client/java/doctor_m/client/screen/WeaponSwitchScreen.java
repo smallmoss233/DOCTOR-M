@@ -43,15 +43,15 @@ public class WeaponSwitchScreen extends Screen {
         super.tick();
         openTicks++;
 
-        // 过了 4 个 tick 防抖后，直接读取底层物理按键状态
         if (openTicks > 4 && !hasClosed) {
             long window = MinecraftClient.getInstance().getWindow().getHandle();
+
+            // 直接从 DOCTORMClient 的 passive_i 键获取当前绑定的物理键码
             int keyCode = InputUtil.fromTranslationKey(DOCTORMClient.SWITCH_WEAPON_KEY.getBoundKeyTranslationKey()).getCode();
 
             boolean isPhysicallyPressed = InputUtil.isKeyPressed(window, keyCode);
             boolean isEscPressed = InputUtil.isKeyPressed(window, GLFW.GLFW_KEY_ESCAPE);
 
-            // 只要物理松开 I 键，或者按了 ESC
             if (!isPhysicallyPressed || isEscPressed) {
                 closeAndSwitch(!isEscPressed);
             }

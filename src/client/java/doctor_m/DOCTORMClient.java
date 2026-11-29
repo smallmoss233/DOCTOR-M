@@ -92,7 +92,7 @@ public class DOCTORMClient implements ClientModInitializer {
     public static boolean isSliding = false;
 
     public static final KeyBinding SWITCH_WEAPON_KEY = new KeyBinding(
-            "key.doctor_m.switch_weapon",
+            "key.doctor_m.passive_i",
             InputUtil.Type.KEYSYM,
             GLFW.GLFW_KEY_I,
             "category.doctor_m"
