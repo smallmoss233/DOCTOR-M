@@ -20,6 +20,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.text.Text;
 import org.joml.Matrix4f;
+import org.lwjgl.glfw.GLFW;
 
 public class WeaponSwitchScreen extends Screen {
 
@@ -42,22 +43,22 @@ public class WeaponSwitchScreen extends Screen {
         super.tick();
         openTicks++;
 
-        // 防抖：过了 3 个 tick 后，直接向底层系统查询物理按键是否松开
-        if (openTicks > 3 && !hasClosed) {
-            long handle = MinecraftClient.getInstance().getWindow().getHandle();
+        // 过了 4 个 tick 防抖后，直接读取底层物理按键状态
+        if (openTicks > 4 && !hasClosed) {
+            long window = MinecraftClient.getInstance().getWindow().getHandle();
             int keyCode = InputUtil.fromTranslationKey(DOCTORMClient.SWITCH_WEAPON_KEY.getBoundKeyTranslationKey()).getCode();
 
-            // InputUtil.isKeyPressed 直接查底层，无视原版 GUI 拦截
-            boolean isPhysicallyPressed = InputUtil.isKeyPressed(handle, keyCode);
-            boolean isEscPressed = InputUtil.isKeyPressed(handle, org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE);
+            boolean isPhysicallyPressed = InputUtil.isKeyPressed(window, keyCode);
+            boolean isEscPressed = InputUtil.isKeyPressed(window, GLFW.GLFW_KEY_ESCAPE);
 
+            // 只要物理松开 I 键，或者按了 ESC
             if (!isPhysicallyPressed || isEscPressed) {
                 closeAndSwitch(!isEscPressed);
             }
         }
     }
 
-    public void closeAndSwitch(boolean executeSwitch) {
+    private void closeAndSwitch(boolean executeSwitch) {
         if (hasClosed) return;
         hasClosed = true;
 
